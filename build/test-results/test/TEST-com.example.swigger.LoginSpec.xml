@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.swigger.LoginSpec" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-13T01:37:44.167Z" hostname="rockington" time="0.598">
+  <properties/>
+  <testcase name="Should successfully log in" classname="com.example.swigger.LoginSpec" time="0.217"/>
+  <testcase name="Should fail the log in when the password is invalid" classname="com.example.swigger.LoginSpec" time="0.193"/>
+  <testcase name="Should fail the log in when the email doesn't exist in the database" classname="com.example.swigger.LoginSpec" time="0.186"/>
+  <system-out><![CDATA[Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into roles (name,id) values (?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from users u1_0 left join roles r1_0 on r1_0.id=u1_0.role_id left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where u1_0.id=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into users (email,name,password,role_id,id) values (?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0 where u1_0.email=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"67"]
+             Body = 
+{
+  "username": "carol@example.com",
+  "password": "culture123"
+}
+
+    Session Attrs = {}
+
+Handler:
+             Type = com.example.swigger.controller.LoginController
+           Method = com.example.swigger.controller.LoginController#login(LoginRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2M2M5YjUwMi1jOTM2LTRkNzQtYTk5NS00M2U5NzhkZTBhMTAiLCJleHAiOjE3NzMzNjY3NjQsImlzcyI6InN3aWdnZXIiLCJpYXQiOjE3NzMzNjU4NjQsIm5iZiI6MTc3MzM2NTg2NH0.WC-mGvP6ydwN0j-dGcWlFj7altOkgtl7JdvvCMeTk6Y"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: delete from users where id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0
+Hibernate: select ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from snack_types ast1_0 where ast1_0.allowed_snack_type_id=?
+Hibernate: delete from role_capabilities where role_id=?
+Hibernate: delete from roles where id=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into roles (name,id) values (?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from users u1_0 left join roles r1_0 on r1_0.id=u1_0.role_id left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where u1_0.id=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into users (email,name,password,role_id,id) values (?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0 where u1_0.email=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"64"]
+             Body = 
+{
+  "username": "carol@example.com",
+  "password": "invalid"
+}
+
+    Session Attrs = {}
+
+Handler:
+             Type = com.example.swigger.controller.LoginController
+           Method = com.example.swigger.controller.LoginController#login(LoginRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 401
+    Error message = Authentication failed
+          Headers = [X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: delete from users where id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0
+Hibernate: select ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from snack_types ast1_0 where ast1_0.allowed_snack_type_id=?
+Hibernate: delete from role_capabilities where role_id=?
+Hibernate: delete from roles where id=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into roles (name,id) values (?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from users u1_0 left join roles r1_0 on r1_0.id=u1_0.role_id left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where u1_0.id=?
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: insert into users (email,name,password,role_id,id) values (?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0 where u1_0.email=?
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"71"]
+             Body = 
+{
+  "username": "something@example.com",
+  "password": "culture123"
+}
+
+    Session Attrs = {}
+
+Handler:
+             Type = com.example.swigger.controller.LoginController
+           Method = com.example.swigger.controller.LoginController#login(LoginRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 401
+    Error message = Authentication failed
+          Headers = [X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role_id from users u1_0
+Hibernate: select r1_0.id,r1_0.name,ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from roles r1_0 left join snack_types ast1_0 on r1_0.id=ast1_0.allowed_snack_type_id where r1_0.id=?
+Hibernate: delete from users where id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0
+Hibernate: select ast1_0.allowed_snack_type_id,ast1_0.id,ast1_0.name from snack_types ast1_0 where ast1_0.allowed_snack_type_id=?
+Hibernate: delete from role_capabilities where role_id=?
+Hibernate: delete from roles where id=?
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

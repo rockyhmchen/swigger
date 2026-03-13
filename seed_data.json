@@ -1,0 +1,185 @@
+{
+  "snackTypes": [
+    "Fruit",
+    "Coffee",
+    "Doughnut",
+    "Other"
+  ],
+  "snacks": [
+    {
+      "id": "apple",
+      "name": "Apple",
+      "type": "Fruit",
+      "quantity": 12,
+      "minQuantity": 5,
+      "maxQuantity": 25
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "type": "Fruit",
+      "quantity": 10,
+      "minQuantity": 8,
+      "maxQuantity": 20
+    },
+    {
+      "id": "cappuccino",
+      "name": "Cappuccino",
+      "type": "Coffee",
+      "quantity": 3,
+      "minQuantity": 5,
+      "maxQuantity": 15
+    },
+    {
+      "id": "espresso_shot",
+      "name": "Espresso Shot",
+      "type": "Coffee",
+      "quantity": 20,
+      "minQuantity": 10,
+      "maxQuantity": 30
+    },
+    {
+      "id": "glazed_donut",
+      "name": "Glazed Doughnut",
+      "type": "Doughnut",
+      "quantity": 6,
+      "minQuantity": 10,
+      "maxQuantity": 20
+    },
+    {
+      "id": "choc_donut",
+      "name": "Chocolate Doughnut",
+      "type": "Doughnut",
+      "quantity": 4,
+      "minQuantity": 6,
+      "maxQuantity": 15
+    },
+    {
+      "id": "biscuits",
+      "name": "Tea Biscuits",
+      "type": "Other",
+      "quantity": 30,
+      "minQuantity": 10,
+      "maxQuantity": 40
+    }
+  ],
+  "roles": [
+    {
+      "id": "intern",
+      "name": "Intern",
+      "allowedSnackTypes": [
+        "Fruit"
+      ],
+      "capabilities": {
+        "canRestock": false
+      }
+    },
+    {
+      "id": "dev",
+      "name": "Developer",
+      "allowedSnackTypes": [
+        "Coffee",
+        "Fruit"
+      ],
+      "capabilities": {
+        "canRestock": false
+      }
+    },
+    {
+      "id": "elder",
+      "name": "Elder",
+      "allowedSnackTypes": [
+        "Doughnut",
+        "Coffee",
+        "Fruit",
+        "Other"
+      ],
+      "capabilities": {
+        "canRestock": true
+      }
+    },
+    {
+      "id": "culture",
+      "name": "Culture",
+      "allowedSnackTypes": [
+        "Fruit",
+        "Coffee",
+        "Other"
+      ],
+      "capabilities": {
+        "canRestock": true
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "alice",
+      "name": "Alice Apprentice",
+      "email": "alice@example.com",
+      "roleId": "intern",
+      "password": "intern123"
+    },
+    {
+      "id": "bob",
+      "name": "Bob Builder",
+      "email": "bob@example.com",
+      "roleId": "dev",
+      "password": "dev123"
+    },
+    {
+      "id": "eve",
+      "name": "Eve Elder",
+      "email": "eve@example.com",
+      "roleId": "elder",
+      "password": "elder123"
+    },
+    {
+      "id": "carol",
+      "name": "Carol Culture",
+      "email": "carol@example.com",
+      "roleId": "culture",
+      "password": "culture123"
+    },
+    {
+      "id": "dave",
+      "name": "Dave Developer",
+      "email": "dave@example.com",
+      "roleId": "dev",
+      "password": "dev123"
+    }
+  ],
+  "consumptionLog": [
+    {
+      "id": "001",
+      "timestamp": "2025-10-08T10:05:12Z",
+      "userId": "bob",
+      "action": "consume",
+      "snackId": "espresso_shot",
+      "quantity": 1
+    },
+    {
+      "id": "002",
+      "timestamp": "2025-10-08T10:07:45Z",
+      "userId": "alice",
+      "action": "consume",
+      "snackId": "banana",
+      "quantity": 1
+    },
+    {
+      "id": "003",
+      "timestamp": "2025-10-08T15:22:01Z",
+      "userId": "eve",
+      "action": "restock",
+      "snackId": "glazed_donut",
+      "quantity": 12
+    },
+    {
+      "id": "005",
+      "timestamp": "2025-10-08T16:04:10Z",
+      "userId": "bob",
+      "action": "consume",
+      "snackId": "glazed_donut",
+      "quantity": 1
+    }
+  ]
+}
